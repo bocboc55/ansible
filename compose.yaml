@@ -1,0 +1,32 @@
+services:
+  node1:
+    build:
+      context: .
+      dockerfile: node.dockerfile
+    hostname: node1
+    networks:
+      ansible-network:
+        ipv4_address: 172.20.0.10
+
+  node2:
+    build:
+      context: .
+      dockerfile: node.dockerfile
+    hostname: node2
+    networks:
+      ansible-network:
+        ipv4_address: 172.20.0.11
+  node3:
+    build:
+      context: .
+      dockerfile: node.dockerfile
+    hostname: node3
+    networks:
+      ansible-network:
+        ipv4_address: 172.20.0.12
+networks:
+  ansible-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/24
