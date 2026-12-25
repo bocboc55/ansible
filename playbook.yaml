@@ -1,0 +1,24 @@
+---
+- name: NginxのセットアップとWebページ公開 # プレイブックの名前
+  hosts: webservers # 操作する対象のサーバーグループ
+  become: true  # root権限で実行
+
+  tasks:
+    - name: aptキャッシュを更新しNginxをインストールする # タスク1の説明
+      ansible.builtin.apt: # モジュール名
+        name: nginx
+        state: present
+        update_cache: true
+
+    - name: トップページ（index.html）を配置する
+      ansible.builtin.copy:
+        content: |
+          <h1>Hello from Ansible!</h1>
+          <p>Dockerコンテナの構築に成功しました。</p>
+        dest: /var/www/html/index.html
+        mode: "0644"
+
+    - name: Nginxを起動する
+      ansible.builtin.service:
+        name: nginx
+        state: started
