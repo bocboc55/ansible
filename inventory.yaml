@@ -1,0 +1,20 @@
+# 管理対象のサーバー（ノード）の一覧と、接続情報を定義するファイル
+all:
+  children:
+  # グループとして一括管理したいサーバーの設定を定義
+    webservers: # グループ名
+      hosts:
+        node1:
+          ansible_host: 172.20.0.10
+         
+        node2:
+          ansible_host: 172.20.0.11
+
+        node3:
+          ansible_host: 172.20.0.12
+
+      vars: # グループに共通する設定を集約
+        ansible_user: ansible
+        ansible_ssh_private_key_file: ~/.ssh/ansible_ed25519
+        ansible_python_interpreter: /usr/bin/python3
+        
