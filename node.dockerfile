@@ -1,5 +1,6 @@
 FROM debian:bookworm-slim
 
+# ここで入れるものはAnsibleを使うための前提条件。実際には手作業で入れることになる。
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
         # AnsibleはSSHで管理対象のノードを操作する
@@ -16,7 +17,17 @@ RUN useradd -m -s /bin/bash ansible && \
     chown -R ansible:ansible /home/ansible/.ssh && \
     chmod 700 /home/ansible/.ssh
 
+# SSH(22番ポート)を使うことの明示
 EXPOSE 22
 
+# 公開鍵の追加
+COPY --chown=ansible:ansible \
+    .ssh/*.pub \
+    /home/ansible/.ssh/authorized_keys
+    
+# 公開鍵のアクセス鍵をAnsibleユーザーに限定し、パスワードでのログインを禁止
+RUN chmod 600 /home/ansible/.ssh/authorized_keys && \
+    printf 'PubkeyAuthentication yes\nPasswordAuthentication no\n' \
+    > /etc/ssh/sshd_config.d/ansible.conf
 
 CMD ["/usr/sbin/sshd", "-D", "-e"]

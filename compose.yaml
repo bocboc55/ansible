@@ -4,25 +4,21 @@ services:
       context: .
       dockerfile: node.dockerfile
     hostname: node1
-    networks:
-      - ansible-network
+    ports:
+      - "127.0.0.1:2221:22"
 
   node2:
     build:
       context: .
       dockerfile: node.dockerfile
     hostname: node2
-    networks:
-      - ansible-network
+    ports:
+      - "127.0.0.1:2222:22"
 
   node3:
     build:
       context: .
       dockerfile: node.dockerfile
     hostname: node3
-    networks:
-      - ansible-network
-
-networks:
-  ansible-network:
-    driver: bridge
+    ports:
+      - "127.0.0.1:2223:22"
