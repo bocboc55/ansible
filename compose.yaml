@@ -4,21 +4,29 @@ services:
       context: .
       dockerfile: node.dockerfile
     hostname: node1
-    ports:
-      - "127.0.0.1:2221:22"
+    networks:
+      ansible-network:
+        ipv4_address: 172.20.0.10
 
   node2:
     build:
       context: .
       dockerfile: node.dockerfile
     hostname: node2
-    ports:
-      - "127.0.0.1:2222:22"
-
+    networks:
+      ansible-network:
+        ipv4_address: 172.20.0.11
   node3:
     build:
       context: .
       dockerfile: node.dockerfile
     hostname: node3
-    ports:
-      - "127.0.0.1:2223:22"
+    networks:
+      ansible-network:
+        ipv4_address: 172.20.0.12
+networks:
+  ansible-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/24
