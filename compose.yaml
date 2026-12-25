@@ -1,0 +1,28 @@
+services:
+  node1:
+    build:
+      context: .
+      dockerfile: node.dockerfile
+    hostname: node1
+    networks:
+      - ansible-network
+
+  node2:
+    build:
+      context: .
+      dockerfile: node.dockerfile
+    hostname: node2
+    networks:
+      - ansible-network
+
+  node3:
+    build:
+      context: .
+      dockerfile: node.dockerfile
+    hostname: node3
+    networks:
+      - ansible-network
+
+networks:
+  ansible-network:
+    driver: bridge
