@@ -1,0 +1,19 @@
+- name: 標準出力をファイルに保存するプレイブック # プレイブックの名前
+  hosts: webservers # 操作する対象のサーバーグループ
+  become: true # root権限で実行
+  tasks:
+    - name: ディレクトリを作成する # タスク1の説明
+      file: # モジュール名
+        path: /var/report
+        state: directory
+        mode: '0755'
+
+    - name: uptimeコマンドの結果を取得する
+      command: uptime
+      register: uptime_result
+
+    - name: 結果をファイルに書き込む
+      copy:
+        content: "{{ uptime_result.stdout }}"
+        dest: /var/report/status.txt
+        mode: '0644'
