@@ -21,6 +21,7 @@
 			]
 		}
 	},
+	"mounts": ["source=ansible-ssh,target=/home/vscode/.ssh,type=volume"]
 
 	// Use 'forwardPorts' to make a list of ports inside the container available locally.
 	// "forwardPorts": [],

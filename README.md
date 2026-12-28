@@ -2,11 +2,17 @@
 Ansibleの勉強
 
 ## 公開鍵の作成
-devconrtainerをリビルドするときは公開鍵の再作成が必要かもしれない。
 ```bash
 ssh-keygen -t ed25519 -f ~/.ssh/ansible_ed25519
 ```
 
+## 秘密鍵はvolumeで保存
+```bash
+sudo chown -R vscode:vscode ~/.ssh
+chmod 700 ~/.ssh
+cp <秘密鍵の保存先> ~/.ssh/ansible_ed25519
+chmod 600 ~/.ssh/ansible_ed25519
+```
 
 ## known_hostsに接続先を登録する
 
