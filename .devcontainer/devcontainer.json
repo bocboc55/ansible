@@ -13,7 +13,14 @@
 			"version": "latest",
 			"moby": "true"
 		}
-	}
+	},
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"redhat.ansible"
+			]
+		}
+	},
 
 	// Use 'forwardPorts' to make a list of ports inside the container available locally.
 	// "forwardPorts": [],
